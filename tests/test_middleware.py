@@ -53,3 +53,10 @@ def test_request_size_limit_allows_small_request(monkeypatch):
     response = TestClient(app).post("/echo", json={"message": "hello"})
     assert response.status_code == 200
     assert response.json() == {"received": True}
+
+def test_request_size_limit_is_bounded(monkeypatch):
+    monkeypatch.setenv("MAX_REQUEST_BODY_BYTES", "999999999")
+
+    middleware = RequestSizeLimitMiddleware(FastAPI())
+
+    assert middleware.max_bytes == 1_048_576

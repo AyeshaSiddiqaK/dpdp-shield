@@ -1,3 +1,4 @@
+from fastapi import Query
 import os
 import secrets
 
@@ -32,6 +33,11 @@ from app.auth import (
 )
 
 from app.rate_limit import RateLimitMiddleware
+from app.request_limits import RequestSizeLimitMiddleware
+from app.retention import (
+    configured_audit_retention_days,
+    purge_expired_audit_logs
+)
 
 # DATABASE INITIALIZATION
 
@@ -47,6 +53,7 @@ app = FastAPI(
 )
 
 app.add_middleware(RateLimitMiddleware)
+app.add_middleware(RequestSizeLimitMiddleware)
 
 # ADMIN AUTHENTICATION
 
@@ -398,4 +405,29 @@ def erase_user(
     return {
         "message": "User data erasure completed",
         **result
+    }
+
+# ADMIN AUDIT LOG RETENTION
+@app.post("/maintenance/purge-audit-logs")
+def purge_audit_logs(
+    retention_days: int | None = Query(
+        default=None,
+        ge=1,
+        le=3650
+    ),
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    days = (
+        retention_days
+        if retention_days is not None
+        else configured_audit_retention_days()
+    )
+
+    deleted = purge_expired_audit_logs(db, days)
+
+    return {
+        "success": True,
+        "retention_days": days,
+        "deleted_records": deleted
     }

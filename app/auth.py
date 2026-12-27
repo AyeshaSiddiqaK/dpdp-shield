@@ -11,7 +11,8 @@ from app.consent.models import UserCredential
 
 user_api_header = APIKeyHeader(
     name="X-User-Key",
-    auto_error=False
+    auto_error=False,
+    scheme_name="UserAPIKey"
 )
 
 
