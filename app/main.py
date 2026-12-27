@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.proxy import process_llm_request
 
-from app.consent.database import Base, engine, get_db
+from app.consent.database import get_db
 
 from app.consent.manager import (
     grant_consent,
@@ -42,11 +42,6 @@ from app.retention import (
 )
 
 
-# --------------------------------------------------
-# DATABASE INITIALIZATION
-# --------------------------------------------------
-
-Base.metadata.create_all(bind=engine)
 
 
 # --------------------------------------------------

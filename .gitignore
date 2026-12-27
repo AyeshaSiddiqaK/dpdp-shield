@@ -26,3 +26,10 @@ htmlcov/
 
 # OS
 .DS_Store
+
+# Docker
+data/
+
+# Build artifacts
+dist/
+build/

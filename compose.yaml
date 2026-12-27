@@ -1,0 +1,16 @@
+services:
+  dpdp-shield:
+    build: .
+    container_name: dpdp-shield
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/dpdp_shield.db
+    volumes:
+      - dpdp_data:/data
+    restart: unless-stopped
+
+volumes:
+  dpdp_data:

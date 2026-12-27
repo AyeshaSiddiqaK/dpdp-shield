@@ -430,17 +430,7 @@ def test_erasure_deletes_user_records(client, admin_headers):
     consent = grant_test_consent(client, api_key)
     assert consent.status_code == 200
 
-    response = client.delete(
-        f"/erase/{user_id}",
-        headers=admin_headers
-    )
-
-    assert response.status_code == 200
-    assert response.json()["success"] is True
-    assert response.json()["consent_records_deleted"] >= 1
-    assert response.json()["credentials_deleted"] == 1
-
-    # Old API key must no longer authenticate
+    # Create an audit record through a successful chat.
     chat = client.post(
         "/chat",
         headers={"X-User-Key": api_key},
@@ -449,10 +439,38 @@ def test_erasure_deletes_user_records(client, admin_headers):
             "message": "Hello"
         }
     )
+    assert chat.status_code == 200
 
-    assert chat.status_code == 401
+    response = client.delete(
+        f"/erase/{user_id}",
+        headers=admin_headers
+    )
 
+    assert response.status_code == 200
 
+    result = response.json()
+
+    assert result["success"] is True
+    assert result["consent_records_deleted"] >= 1
+    assert result["audit_records_deleted"] >= 1
+    assert result["credentials_deleted"] == 1
+
+    # Verify audit records are gone.
+    audit = client.get(
+        f"/audit/{user_id}",
+        headers=admin_headers
+    )
+
+    assert audit.status_code == 200
+    assert audit.json() == []
+
+    # Verify old API key no longer works.
+    old_key_response = client.get(
+        "/consent/status",
+        headers={"X-User-Key": api_key}
+    )
+
+    assert old_key_response.status_code == 401
 # --------------------------------------------------
 # API KEY ROTATION TEST
 # --------------------------------------------------
@@ -493,3 +511,62 @@ def test_user_can_rotate_api_key(client, admin_headers):
     )
 
     assert new_key_response.status_code == 200
+
+def test_admin_can_revoke_user_key(client, admin_headers):
+    user_id = "revoke-test-user"
+
+    api_key = register_test_user(
+        client, admin_headers, user_id
+    )
+
+    response = client.delete(
+        f"/users/{user_id}/key",
+        headers=admin_headers
+    )
+
+    assert response.status_code == 200
+
+    # Revoked key must no longer authenticate.
+    auth_response = client.get(
+        "/consent/status",
+        headers={"X-User-Key": api_key}
+    )
+
+    assert auth_response.status_code == 401
+
+def test_audit_logs_do_not_expose_raw_sensitive_data(
+    client, admin_headers
+):
+    user_id = "audit-privacy-user"
+
+    api_key = register_test_user(
+        client, admin_headers, user_id
+    )
+
+    grant = grant_test_consent(client, api_key)
+    assert grant.status_code == 200
+
+    chat = client.post(
+        "/chat",
+        headers={"X-User-Key": api_key},
+        json={
+            "purpose": "testing",
+            "message": "My phone number is 9876543210"
+        }
+    )
+
+    assert chat.status_code == 200
+
+    audit = client.get(
+        f"/audit/{user_id}",
+        headers=admin_headers
+    )
+
+    assert audit.status_code == 200
+    assert len(audit.json()) > 0
+
+    for record in audit.json():
+        assert "message" not in record
+        assert "prompt" not in record
+        assert "api_key" not in record
+        assert "raw_message" not in record

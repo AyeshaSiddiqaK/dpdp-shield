@@ -2,61 +2,231 @@
 
 ## Scope
 
-This review covers the source snapshot supplied with DPDP Shield. It is a code-level review of an educational prototype, not a penetration test, formal audit, or legal assessment.
+This document describes the security controls and residual risks identified in the DPDP Shield source code.
 
-## Existing protections observed
+It is a code-level review of an educational prototype. It is not a penetration test, formal security audit, or legal compliance assessment.
 
-- User API keys are generated with `secrets.token_urlsafe(32)` and only SHA-256 hashes are stored. This is reasonable for high-entropy random tokens; password hashing algorithms are designed for low-entropy human passwords.
-- Admin-key comparisons use `secrets.compare_digest`.
-- `/chat` obtains the user identity from the authenticated API key rather than trusting a client-supplied user ID.
-- Consent is checked for the requested purpose before provider processing.
-- Input PII is masked before the provider call, and provider output is scanned/masked before it is returned.
-- Audit records store metadata (user, purpose, action, status, PII count, timestamp), not the raw prompt or raw detected values.
-- Provider exceptions are logged by exception class rather than logging prompt content or raw exception messages.
-- Request bodies are capped, rate limits are applied, and audit retention can be manually purged.
+## System Overview
 
-## Findings and residual risks
+DPDP Shield is a privacy middleware proxy that sits between a client application and an LLM provider.
 
-### 1. Consent is not directly captured from the user — design limitation
+Its security-relevant processing flow is:
 
-`/consent/grant` and `/consent/withdraw` are admin-authenticated. This is useful for a prototype workflow, but it does not demonstrate a real data-principal-facing consent experience or proof of informed consent. Implement a user-facing notice and authenticated grant/withdraw flow before production use.
+1. Authenticate the user API key.
+2. Verify consent for the requested processing purpose.
+3. Detect and mask supported PII in the incoming prompt.
+4. Send the masked prompt to the configured provider.
+5. Detect and mask supported PII in the provider response.
+6. Record metadata about the request outcome.
 
-### 2. Rate limiting is process-local — deployment limitation
+## Existing Security Controls
 
-Counters live in Python memory. Multiple Uvicorn workers or replicas each maintain separate counters, so aggregate limits can be bypassed across workers. Use Redis or another shared atomic store for multi-worker deployments. Configure trusted proxy handling at the edge; do not trust arbitrary `X-Forwarded-For` values.
+### Authentication and API Keys
 
-### 3. Audit purge is manual — operational gap
+- User API keys are generated using `secrets.token_urlsafe(32)`.
+- Only SHA-256 hashes of user API keys are stored.
+- Hashing is appropriate here because the keys are randomly generated, high-entropy tokens rather than human-created passwords.
+- Administrative key comparisons use `secrets.compare_digest`.
+- User identity is derived from the authenticated API key rather than a client-supplied user ID.
+- Users can rotate their API keys.
+- Administrators can revoke user API keys.
 
-The retention endpoint deletes expired local audit rows only when called by an admin. Add a reliable scheduled job, alerting, and documented retention/deletion policy if automated retention is required.
+### Consent Management
 
-### 4. Erasure scope is local — functional limitation
+- Consent is associated with an authenticated user and a processing purpose.
+- Chat requests require active consent for the requested purpose.
+- Users can grant, inspect, and withdraw their own consent through authenticated endpoints.
+- Requests without the required active consent are blocked before provider processing.
 
-The erasure endpoint removes consent, audit, and credential rows from the configured SQLite database. It cannot erase external provider records, backups, exported files, logs, or data held by other systems. Define and test a complete data inventory and deletion workflow before making broader erasure claims.
+This demonstrates purpose-based consent enforcement in the prototype. It does not independently establish that a notice is legally sufficient or that consent meets every applicable legal requirement.
 
-### 5. Detector is heuristic — accuracy limitation
+### PII Protection
 
-Regex patterns detect formats and context, not identifier authenticity. False positives and false negatives remain possible, especially for unlabelled bank-account values, multilingual variations, punctuation, and novel formats. Synthetic test performance must not be represented as real-world accuracy.
+- Incoming prompts are scanned for supported Indian personal identifiers.
+- Detected values are masked before provider processing.
+- Provider responses are scanned and masked before being returned.
+- Detection currently uses custom regular expressions and contextual rules.
 
-### 6. Local database and schema management — deployment limitation
+### Audit Logging
 
-SQLite with `create_all()` is suitable for a small local demo, not a production data platform. Use managed database operations, migrations, access controls, encryption-at-rest decisions, backups, and tested restoration/deletion policies.
+- Audit records capture metadata such as user, purpose, action, status, PII count, and timestamp.
+- Raw prompts and detected identifier values are not intentionally stored in audit records.
+- Provider errors are handled without logging raw prompt content or raw exception messages.
 
-### 7. Secrets and transport — deployment requirements
+### Request Protection
 
-Keep `.env` out of version control, use a secret manager in hosted environments, rotate admin/provider keys, restrict admin access, and terminate HTTPS at a correctly configured trusted edge. Never return or log secrets except the one-time user API-key creation/rotation response.
+- Request-body size limits are implemented.
+- Per-user and per-IP rate limits are implemented.
+- Provider calls have configurable timeouts.
+- Provider failures are mapped to controlled API errors.
+- Audit-log retention can be manually purged by an administrator.
 
-## Before production
+### Database Management
 
-- [ ] Build an end-user consent notice and consent grant/withdrawal flow.
-- [ ] Define authorization roles and protect administrative operations with stronger operational controls.
-- [ ] Move rate-limit state to a shared store and configure trusted proxy IP handling.
-- [ ] Schedule and monitor retention purges.
-- [ ] Map all data stores, provider processing, backups, and deletion dependencies.
-- [ ] Add database migrations, backup/restore tests, and access controls.
-- [ ] Add TLS, secret management, monitoring, alerting, and incident response procedures.
-- [ ] Test detector performance on independently labelled, representative data and document known blind spots.
-- [ ] Obtain qualified legal and security review for the intended deployment and applicable requirements.
+- SQLAlchemy manages database operations.
+- Alembic manages schema migrations.
+- Erasure operations delete local consent, audit, and credential records within a database transaction.
 
-## Safe local defaults
+## Threat Model and Residual Risks
 
-Use `LLM_PROVIDER=mock` during development. Do not paste real Aadhaar, PAN, bank, UPI, or other sensitive personal information into test prompts. Use synthetic test values only.
+### 1. Regex-Based PII Detection
+
+**Risk:** False positives and false negatives.
+
+The detector identifies patterns and contextual clues, not the authenticity of identifiers.
+
+Potential failure cases include:
+
+- Unusual formatting.
+- Unlabelled bank-account numbers.
+- Unexpected punctuation or spacing.
+- Multilingual variations.
+- Identifier formats not covered by existing patterns.
+
+**Mitigation:**
+
+- Expand independently labelled evaluation datasets.
+- Add adversarial and edge-case tests.
+- Measure precision and recall separately for each identifier category.
+- Consider additional detection approaches where justified.
+
+### 2. Process-Local Rate Limiting
+
+**Risk:** Rate-limit counters are maintained in application memory.
+
+Multiple workers or replicas maintain separate counters, so limits are not enforced globally.
+
+**Mitigation:**
+
+- Keep the current deployment to one worker.
+- Use a shared atomic store such as Redis before introducing multiple workers or replicas.
+- Configure trusted proxy handling carefully.
+- Do not trust arbitrary client-supplied forwarding headers.
+
+### 3. Manual Audit Retention
+
+**Risk:** Expired audit records remain in the database until the purge operation is executed.
+
+**Mitigation:**
+
+- Introduce a scheduled retention job.
+- Monitor purge execution.
+- Define and document retention requirements.
+- Test deletion and restoration procedures.
+
+### 4. Limited Erasure Scope
+
+**Risk:** Local database erasure does not guarantee deletion from every system that may have processed or retained information.
+
+The current erasure operation targets local consent, audit, and credential records.
+
+It does not automatically erase:
+
+- External LLM provider records.
+- Database backups.
+- Exported files.
+- Independent application logs.
+- Other external storage systems.
+
+**Mitigation:**
+
+- Maintain a complete data inventory.
+- Document external processors and storage dependencies.
+- Define deletion workflows for every relevant system.
+- Test deletion behavior and backup-retention policies.
+
+### 5. Consent Experience
+
+**Risk:** Technical consent recording does not automatically demonstrate informed or legally valid consent.
+
+The application supports authenticated consent grant and withdrawal, but the client application must provide an appropriate notice and user experience.
+
+**Mitigation:**
+
+- Present clear, purpose-specific notices.
+- Record appropriate notice versions.
+- Ensure consent actions are explicit.
+- Review the implementation against applicable legal requirements.
+
+### 6. Database and Deployment Security
+
+**Risk:** SQLite and a single-container deployment provide limited operational capabilities.
+
+**Mitigation:**
+
+- Use an appropriately managed database for larger deployments.
+- Restrict database access.
+- Protect backups.
+- Evaluate encryption-at-rest requirements.
+- Test backup restoration and deletion procedures.
+- Review migration changes before applying them.
+
+### 7. Secrets and Transport Security
+
+**Risk:** Compromised API keys or insecure transport can expose application access.
+
+**Mitigation:**
+
+- Never commit `.env` files.
+- Use a secret manager in hosted environments.
+- Generate strong administrative secrets.
+- Rotate compromised keys.
+- Restrict administrative access.
+- Terminate HTTPS at a correctly configured trusted edge.
+- Avoid logging raw credentials.
+
+### 8. External LLM Provider Processing
+
+**Risk:** Masking reduces the amount of personal information sent to a provider, but cannot guarantee that all sensitive information is removed.
+
+Provider-side retention and processing are outside the application's direct control.
+
+**Mitigation:**
+
+- Review provider data-handling policies.
+- Configure provider retention settings where available.
+- Avoid sending real personal information during development.
+- Document external processing dependencies.
+
+## Production Readiness Checklist
+
+Before any production deployment:
+
+- [ ] Conduct an independent security review and penetration test.
+- [ ] Review the consent notice and processing purposes.
+- [ ] Evaluate detection against independently labelled representative data.
+- [ ] Introduce shared rate limiting before scaling workers or replicas.
+- [ ] Automate and monitor audit retention.
+- [ ] Document complete data-erasure dependencies.
+- [ ] Establish database backup, restoration, and access-control procedures.
+- [ ] Implement production secret management and key rotation.
+- [ ] Configure HTTPS and trusted proxy handling.
+- [ ] Add monitoring, alerting, and incident-response procedures.
+- [ ] Review applicable legal requirements with qualified professionals.
+
+## Safe Development Defaults
+
+Use:
+
+```env
+LLM_PROVIDER=mock
+```
+
+during development.
+
+Use synthetic test values only. Do not enter real Aadhaar, PAN, bank account, UPI, phone, or other sensitive personal information into test prompts.
+
+## Conclusion
+
+DPDP Shield demonstrates several practical privacy-engineering concepts:
+
+- API-key authentication.
+- Purpose-based consent enforcement.
+- PII detection and masking.
+- Provider request protection.
+- Metadata-based audit logging.
+- Local data erasure.
+- Database migrations.
+- Request protection and automated testing.
+
+It remains an educational prototype with known limitations. Its current implementation and synthetic evaluation results should not be interpreted as proof of production security or legal compliance.

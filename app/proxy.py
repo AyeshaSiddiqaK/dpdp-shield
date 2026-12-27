@@ -13,6 +13,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
+class ProviderTimeoutError(Exception):
+    pass
+
+
+class ProviderUnavailableError(Exception):
+    pass
+
+
+def get_timeout() -> float:
+    try:
+        value = float(os.getenv("LLM_TIMEOUT_SECONDS", "20"))
+    except ValueError:
+        value = 20
+
+    return max(1.0, min(value, 120.0))
+
+
 def mock_llm(message: str):
     lower_message = message.lower()
 
@@ -44,17 +61,35 @@ def openai_llm(message: str):
             detail="OpenAI API key is not configured."
         )
 
-    from openai import OpenAI
-
-    client = OpenAI(api_key=api_key)
-
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": message}],
-        max_tokens=300
+    from openai import (
+        OpenAI,
+        APITimeoutError,
+        APIConnectionError,
+        RateLimitError
     )
 
-    return response.choices[0].message.content or ""
+    client = OpenAI(
+        api_key=api_key,
+        timeout=get_timeout(),
+        max_retries=0
+    )
+
+    try:
+        response = client.chat.completions.create(
+            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            messages=[
+                {"role": "user", "content": message}
+            ],
+            max_tokens=300
+        )
+
+        return response.choices[0].message.content or ""
+
+    except APITimeoutError as error:
+        raise ProviderTimeoutError() from error
+
+    except (APIConnectionError, RateLimitError) as error:
+        raise ProviderUnavailableError() from error
 
 
 def get_pii_types(mappings):
@@ -66,7 +101,7 @@ def get_pii_types(mappings):
 
 def process_llm_request(user_message: str):
 
-    # Mask sensitive data before sending it to the provider.
+    # Mask PII before sending anything to the provider.
     masked_prompt, input_mappings = mask_pii(user_message)
 
     provider = os.getenv("LLM_PROVIDER", "mock").lower()
@@ -84,8 +119,7 @@ def process_llm_request(user_message: str):
                 detail="Unsupported LLM provider."
             )
 
-        # Also inspect the provider's response.
-        # Never return detected sensitive values unmasked.
+        # Scan provider output too.
         masked_response, response_mappings = mask_pii(raw_response)
 
         return {
@@ -102,6 +136,22 @@ def process_llm_request(user_message: str):
     except HTTPException:
         raise
 
+    except ProviderTimeoutError:
+        logger.warning("LLM provider request timed out.")
+
+        raise HTTPException(
+            status_code=504,
+            detail="LLM provider timed out. Please try again."
+        )
+
+    except ProviderUnavailableError:
+        logger.warning("LLM provider is temporarily unavailable.")
+
+        raise HTTPException(
+            status_code=503,
+            detail="LLM provider is temporarily unavailable."
+        )
+
     except Exception as error:
         logger.error(
             "LLM provider failed: %s",
@@ -110,5 +160,5 @@ def process_llm_request(user_message: str):
 
         raise HTTPException(
             status_code=502,
-            detail="LLM provider failed. Please try again."
+            detail="LLM provider request failed."
         ) from error
