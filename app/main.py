@@ -1,0 +1,358 @@
+import os
+import secrets
+
+from fastapi import (
+    FastAPI,
+    Depends,
+    HTTPException,
+    Security
+)
+from fastapi.security import APIKeyHeader
+from pydantic import BaseModel, Field, ConfigDict
+from sqlalchemy.orm import Session
+
+from app.proxy import process_llm_request
+
+from app.consent.database import Base, engine, get_db
+from app.consent import models
+from app.consent.manager import (
+    grant_consent,
+    has_consent,
+    withdraw_consent
+)
+
+from app.audit import AuditLog
+from app.erasure import erase_user_data
+
+
+# DATABASE INITIALIZATION
+
+Base.metadata.create_all(bind=engine)
+
+
+# FASTAPI INITIALIZATION
+
+app = FastAPI(
+    title="DPDP Shield",
+    description="Privacy protection middleware for LLM applications",
+    version="1.0.0"
+)
+
+
+# ADMIN AUTHENTICATION
+
+admin_api_header = APIKeyHeader(
+    name="X-Admin-Key",
+    auto_error=False
+)
+
+
+def verify_admin_key(
+    api_key: str = Security(admin_api_header)
+):
+    expected_key = os.getenv("ADMIN_API_KEY")
+
+    if not expected_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin authentication is not configured."
+        )
+
+    if not api_key or not secrets.compare_digest(
+        api_key,
+        expected_key
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Invalid or missing admin API key."
+        )
+
+    return True
+
+
+# REQUEST MODELS
+
+class LLMRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    message: str = Field(
+        min_length=1,
+        max_length=10000
+    )
+
+    user_id: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    purpose: str = Field(
+        min_length=2,
+        max_length=200
+    )
+
+
+class ConsentRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    user_id: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    purpose: str = Field(
+        min_length=2,
+        max_length=200
+    )
+
+    notice_version: str = Field(
+        default="1.0",
+        min_length=1,
+        max_length=30
+    )
+
+
+class WithdrawRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    user_id: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    purpose: str = Field(
+        min_length=2,
+        max_length=200
+    )
+
+
+# AUDIT LOGGING
+
+def create_audit_log(
+    db,
+    user_id,
+    purpose,
+    action,
+    status,
+    pii_detected=0
+):
+    log = AuditLog(
+        user_id=user_id,
+        purpose=purpose,
+        action=action,
+        status=status,
+        pii_detected=pii_detected
+    )
+
+    db.add(log)
+    db.commit()
+    db.refresh(log)
+
+    return log
+
+
+# HOME
+
+@app.get("/")
+def home():
+    return {
+        "message": "DPDP Shield is running",
+        "status": "active"
+    }
+
+
+# HEALTH CHECK
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy"
+    }
+
+
+# GRANT CONSENT
+
+@app.post("/consent/grant")
+def create_consent(
+    request: ConsentRequest,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    consent = grant_consent(
+        db,
+        request.user_id,
+        request.purpose,
+        request.notice_version
+    )
+
+    return {
+        "success": True,
+        "message": "Consent recorded",
+        "consent_id": consent.id,
+        "user_id": consent.user_id,
+        "purpose": consent.purpose,
+        "notice_version": consent.notice_version
+    }
+
+
+# CHECK CONSENT
+
+@app.get("/consent/check/{user_id}")
+def check_consent(
+    user_id: str,
+    purpose: str,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    active = has_consent(
+        db,
+        user_id,
+        purpose
+    )
+
+    return {
+        "user_id": user_id,
+        "purpose": purpose,
+        "consent_active": active
+    }
+
+
+# WITHDRAW CONSENT
+
+@app.post("/consent/withdraw")
+def revoke_consent(
+    request: WithdrawRequest,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    count = withdraw_consent(
+        db,
+        request.user_id,
+        request.purpose
+    )
+
+    return {
+        "success": True,
+        "withdrawn_records": count,
+        "message": "Consent withdrawn"
+    }
+
+
+# PROTECTED LLM CHAT
+
+@app.post("/chat")
+def chat(
+    request: LLMRequest,
+    db: Session = Depends(get_db)
+):
+
+    if not has_consent(
+        db,
+        request.user_id,
+        request.purpose
+    ):
+
+        create_audit_log(
+            db,
+            request.user_id,
+            request.purpose,
+            "LLM_REQUEST",
+            "BLOCKED"
+        )
+
+        raise HTTPException(
+            status_code=403,
+            detail="Active consent required for this purpose."
+        )
+
+    try:
+        result = process_llm_request(
+            request.message
+        )
+
+        create_audit_log(
+            db,
+            request.user_id,
+            request.purpose,
+            "LLM_REQUEST",
+            "SUCCESS",
+            result.get("pii_detected", 0)
+        )
+
+        return result
+
+    except HTTPException as error:
+
+        create_audit_log(
+            db,
+            request.user_id,
+            request.purpose,
+            "LLM_REQUEST",
+            "FAILED"
+        )
+
+        raise error
+
+    except Exception:
+
+        create_audit_log(
+            db,
+            request.user_id,
+            request.purpose,
+            "LLM_REQUEST",
+            "FAILED"
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Internal processing error."
+        )
+
+
+# PROTECTED AUDIT LOGS
+
+@app.get("/audit/{user_id}")
+def get_audit_logs(
+    user_id: str,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+
+    logs = (
+        db.query(AuditLog)
+        .filter(AuditLog.user_id == user_id)
+        .order_by(AuditLog.timestamp.desc())
+        .all()
+    )
+
+    return [
+        {
+            "id": log.id,
+            "user_id": log.user_id,
+            "purpose": log.purpose,
+            "action": log.action,
+            "status": log.status,
+            "pii_detected": log.pii_detected,
+            "timestamp": log.timestamp.isoformat()
+        }
+        for log in logs
+    ]
+
+
+# PROTECTED RIGHT TO ERASURE
+
+@app.delete("/erase/{user_id}")
+def erase_user(
+    user_id: str,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+
+    result = erase_user_data(
+        db,
+        user_id
+    )
+
+    return {
+        "message": "User data erasure completed",
+        **result
+    }

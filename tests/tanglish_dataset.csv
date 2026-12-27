@@ -1,0 +1,451 @@
+message,expected_entities
+The exam registration code is 456789.,[]
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My order number is 123456.,[]
+Call me at 8765432109 please. Payment kumar@paytm ku send pannunga. My account number is 987654321098.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+"En mobile number +91 9123456789, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Verification ku 729184635012 use pannunga. Tax purpose ku PAN LMNOP9012Q use pannunga. Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The invoice reference is INV20261224.,[]
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Bank account number 987654321098 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Bank account number 456789123456 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Bank account number 456789123456 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga. Tax purpose ku PAN FGHIJ5678K use pannunga. En UPI ID kumar@paytm dhaan.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PAN"", ""value"": ""FGHIJ5678K""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Please email support@example.com for help.,[]
+"Transfer amount to meena.pay@ybl. En mobile number 9876543210, contact pannunga. Bank account number 123456789012 use pannunga.","[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""PHONE"", ""value"": ""9876543210""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+The product costs 1500 rupees.,[]
+My order number is 123456.,[]
+I scored 95 marks in mathematics.,[]
+I scored 95 marks in mathematics.,[]
+The exam registration code is 456789.,[]
+The meeting starts at 10:30 AM.,[]
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+"Bank account number 987654321098 use pannunga. Tax purpose ku PAN FGHIJ5678K use pannunga. En mobile number +91 9123456789, contact pannunga.","[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""PAN"", ""value"": ""FGHIJ5678K""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My account number is 987654321098. Payment kumar@paytm ku send pannunga. Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+The product costs 1500 rupees.,[]
+"Enoda Aadhaar number 729184635012, please check pannunga. My account number is 456789123456. WhatsApp la 8765432109 message pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Today is 24 December 2026.,[]
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+I scored 95 marks in mathematics.,[]
+The invoice reference is INV20261224.,[]
+The temperature is 32 degrees.,[]
+Room number 1204 is available.,[]
+My application reference is REF123456789.,[]
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+The tracking number is 202612241234.,[]
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+"Bank account number 987654321098 use pannunga. WhatsApp la 8765432109 message pannunga. Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Payment arun123@okaxis ku send pannunga. Bank account number 987654321098 use pannunga. En PAN card number ABCDE1234F dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+WhatsApp la 8765432109 message pannunga. Payment arun123@okaxis ku send pannunga. Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+The bus number is 98765.,[]
+The meeting starts at 10:30 AM.,[]
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+"En UPI ID kumar@paytm dhaan. En mobile number 8765432109, contact pannunga. My account number is 987654321098.","[{""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Call me at 8765432109 please.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+The exam registration code is 456789.,[]
+En UPI ID kumar@paytm dhaan.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+My PAN number is ABCDE1234F. En UPI ID kumar@paytm dhaan. My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My account number is 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+The tracking number is 202612241234.,[]
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+My account number is 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+"En mobile number 8765432109, contact pannunga. Verification ku 4829 1736 5014 use pannunga. Money transfer panna account no 456789123456.","[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+My account number is 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Bank account number 987654321098 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+"En mobile number 8765432109, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+The website is example.org.,[]
+"WhatsApp la 8765432109 message pannunga. Enoda Aadhaar number 729184635012, please check pannunga. Tax purpose ku PAN ABCDE1234F use pannunga.","[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The website is example.org.,[]
+My employee ID is 12345678.,[]
+The invoice reference is INV20261224.,[]
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+My application reference is REF123456789.,[]
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+I scored 95 marks in mathematics.,[]
+Bank account number 987654321098 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Call me at 8765432109 please.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+The tracking number is 202612241234.,[]
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+The meeting starts at 10:30 AM.,[]
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+My PAN number is LMNOP9012Q.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+En UPI ID kumar@paytm dhaan.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The product costs 1500 rupees.,[]
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Bank account number 987654321098 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+"En mobile number 9876543210, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+"En mobile number 9876543210, contact pannunga. Enoda Aadhaar number 729184635012, please check pannunga. Tax purpose ku PAN FGHIJ5678K use pannunga.","[{""type"": ""PHONE"", ""value"": ""9876543210""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My employee ID is 12345678.,[]
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+The temperature is 32 degrees.,[]
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Room number 1204 is available.,[]
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Verification ku 4829 1736 5014 use pannunga. WhatsApp la 8765432109 message pannunga. En PAN card number ABCDE1234F dhaan.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Call me at 8765432109 please.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+"My PAN number is FGHIJ5678K. Enoda Aadhaar number 4829 1736 5014, please check pannunga. WhatsApp la 8765432109 message pannunga.","[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Today is 24 December 2026.,[]
+My PAN number is LMNOP9012Q.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+WhatsApp la 8765432109 message pannunga. Money transfer panna account no 123456789012. My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+The tracking number is 202612241234.,[]
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+The tracking number is 202612241234.,[]
+My employee ID is 12345678.,[]
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+The product costs 1500 rupees.,[]
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The invoice reference is INV20261224.,[]
+Money transfer panna account no 987654321098. En UPI ID meena.pay@ybl dhaan. Verification ku 6382-1947-2056 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Please email support@example.com for help.,[]
+Call me at +91 9123456789 please.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My order number is 123456.,[]
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+The invoice reference is INV20261224.,[]
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Room number 1204 is available.,[]
+The exam registration code is 456789.,[]
+Call me at +91 9123456789 please.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+The product costs 1500 rupees.,[]
+Payment arun123@okaxis ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+My PAN number is LMNOP9012Q.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+The meeting starts at 10:30 AM.,[]
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+En UPI ID kumar@paytm dhaan. My Aadhaar ID 729184635012 inga irukku. Bank account number 456789123456 use pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+The temperature is 32 degrees.,[]
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Money transfer panna account no 456789123456. Call me at +91 9123456789 please. Payment kumar@paytm ku send pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+My application reference is REF123456789.,[]
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+The bus number is 98765.,[]
+Verification ku 4829 1736 5014 use pannunga. Payment meena.pay@ybl ku send pannunga. En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+My PAN number is LMNOP9012Q.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+My PAN number is ABCDE1234F.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+My account number is 123456789012. Tax purpose ku PAN LMNOP9012Q use pannunga. Verification ku 729184635012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My account number is 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Today is 24 December 2026.,[]
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+"En mobile number +91 9123456789, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Transfer amount to kumar@paytm. WhatsApp la 8765432109 message pannunga. Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Call me at 8765432109 please. My account number is 123456789012. En UPI ID kumar@paytm dhaan.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}, {""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+"En UPI ID kumar@paytm dhaan. En mobile number +91 9123456789, contact pannunga. My Aadhaar ID 4829 1736 5014 inga irukku.","[{""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Call me at +91 9123456789 please. Verification ku 4829 1736 5014 use pannunga. Bank account number 123456789012 use pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+My account number is 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+The website is example.org.,[]
+My application reference is REF123456789.,[]
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+The temperature is 32 degrees.,[]
+Room number 1204 is available.,[]
+My order number is 123456.,[]
+"En PAN card number ABCDE1234F dhaan. Transfer amount to meena.pay@ybl. En mobile number 8765432109, contact pannunga.","[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Bank account number 987654321098 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+I scored 95 marks in mathematics.,[]
+"En mobile number +91 9123456789, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+My employee ID is 12345678.,[]
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Verification ku 6382-1947-2056 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+The temperature is 32 degrees.,[]
+Verification ku 4829 1736 5014 use pannunga. En PAN card number ABCDE1234F dhaan. Bank account number 123456789012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Call me at +91 9123456789 please.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+I scored 95 marks in mathematics.,[]
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+"En mobile number +91 9123456789, contact pannunga. En UPI ID arun123@okaxis dhaan. Tax purpose ku PAN LMNOP9012Q use pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+The meeting starts at 10:30 AM.,[]
+"En mobile number +91 9123456789, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+My PAN number is FGHIJ5678K.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Room number 1204 is available.,[]
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Please email support@example.com for help.,[]
+The product costs 1500 rupees.,[]
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The bus number is 98765.,[]
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+En UPI ID arun123@okaxis dhaan. Bank account number 456789123456 use pannunga. My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+The temperature is 32 degrees.,[]
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+The meeting starts at 10:30 AM.,[]
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+En UPI ID kumar@paytm dhaan.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Transfer amount to arun123@okaxis. My PAN number is LMNOP9012Q. My account number is 123456789012.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Room number 1204 is available.,[]
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+"My Aadhaar ID 729184635012 inga irukku. My PAN number is ABCDE1234F. En mobile number 9876543210, contact pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}, {""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Please email support@example.com for help.,[]
+The meeting starts at 10:30 AM.,[]
+"Enoda Aadhaar number 6382-1947-2056, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+Payment arun123@okaxis ku send pannunga. Money transfer panna account no 987654321098. My PAN number is FGHIJ5678K.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+En UPI ID arun123@okaxis dhaan. Verification ku 729184635012 use pannunga. Call me at +91 9123456789 please.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+The invoice reference is INV20261224.,[]
+"En mobile number +91 9123456789, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Today is 24 December 2026.,[]
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+The tracking number is 202612241234.,[]
+My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My order number is 123456.,[]
+The bus number is 98765.,[]
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Money transfer panna account no 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+En UPI ID kumar@paytm dhaan.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+En UPI ID meena.pay@ybl dhaan. WhatsApp la +91 9123456789 message pannunga. Bank account number 987654321098 use pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+The website is example.org.,[]
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+"Transfer amount to kumar@paytm. My account number is 456789123456. Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""UPI"", ""value"": ""kumar@paytm""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+The website is example.org.,[]
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Money transfer panna account no 123456789012. WhatsApp la 9876543210 message pannunga. Transfer amount to meena.pay@ybl.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}, {""type"": ""PHONE"", ""value"": ""9876543210""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Bank account number 456789123456 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+The invoice reference is INV20261224.,[]
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+The website is example.org.,[]
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+I scored 95 marks in mathematics.,[]
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Transfer amount to arun123@okaxis. My Aadhaar ID 4829 1736 5014 inga irukku. Call me at 9876543210 please.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Transfer amount to meena.pay@ybl.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Call me at +91 9123456789 please.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+The bus number is 98765.,[]
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Please email support@example.com for help.,[]
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My order number is 123456.,[]
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+"My account number is 123456789012. En mobile number +91 9123456789, contact pannunga. Verification ku 729184635012 use pannunga.","[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}, {""type"": ""PHONE"", ""value"": ""+91 9123456789""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+My Aadhaar ID 4829 1736 5014 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Please email support@example.com for help.,[]
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+WhatsApp la +91 9123456789 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga. Transfer amount to meena.pay@ybl. My account number is 123456789012.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Call me at 8765432109 please. My PAN number is ABCDE1234F. Bank account number 987654321098 use pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+My order number is 123456.,[]
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My PAN number is FGHIJ5678K. Transfer amount to meena.pay@ybl. My Aadhaar ID 6382-1947-2056 inga irukku.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}]"
+My Aadhaar ID 729184635012 inga irukku.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Bank account number 456789123456 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Call me at 9876543210 please.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+My account number is 987654321098.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+WhatsApp la 9876543210 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""9876543210""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+My employee ID is 12345678.,[]
+My application reference is REF123456789.,[]
+The exam registration code is 456789.,[]
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+The tracking number is 202612241234.,[]
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+My Aadhaar ID 6382-1947-2056 inga irukku. Call me at 9876543210 please. Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""6382-1947-2056""}, {""type"": ""PHONE"", ""value"": ""9876543210""}, {""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Transfer amount to kumar@paytm.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+My account number is 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Today is 24 December 2026.,[]
+En PAN card number ABCDE1234F dhaan.,"[{""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+The temperature is 32 degrees.,[]
+"Enoda Aadhaar number 4829 1736 5014, please check pannunga. Payment meena.pay@ybl ku send pannunga. My account number is 456789123456.","[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+My PAN number is FGHIJ5678K.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+WhatsApp la 8765432109 message pannunga. Bank account number 987654321098 use pannunga. Payment meena.pay@ybl ku send pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+My Aadhaar ID 729184635012 inga irukku. Bank account number 456789123456 use pannunga. En PAN card number ABCDE1234F dhaan.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+En UPI ID arun123@okaxis dhaan.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Verification ku 4829 1736 5014 use pannunga. My account number is 987654321098. Tax purpose ku PAN ABCDE1234F use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Please email support@example.com for help.,[]
+Payment kumar@paytm ku send pannunga.,"[{""type"": ""UPI"", ""value"": ""kumar@paytm""}]"
+Verification ku 4829 1736 5014 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""4829 1736 5014""}]"
+Transfer amount to arun123@okaxis.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}]"
+Today is 24 December 2026.,[]
+Money transfer panna account no 456789123456.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+Verification ku 729184635012 use pannunga.,"[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+My employee ID is 12345678.,[]
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+My application reference is REF123456789.,[]
+Money transfer panna account no 456789123456. Transfer amount to meena.pay@ybl. My PAN number is ABCDE1234F.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}, {""type"": ""UPI"", ""value"": ""meena.pay@ybl""}, {""type"": ""PAN"", ""value"": ""ABCDE1234F""}]"
+Today is 24 December 2026.,[]
+Tax purpose ku PAN FGHIJ5678K use pannunga.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Bank account number 456789123456 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""456789123456""}]"
+The bus number is 98765.,[]
+My employee ID is 12345678.,[]
+The exam registration code is 456789.,[]
+En PAN card number LMNOP9012Q dhaan.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+Bank account number 123456789012 use pannunga.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+Tax purpose ku PAN LMNOP9012Q use pannunga.,"[{""type"": ""PAN"", ""value"": ""LMNOP9012Q""}]"
+"En mobile number 8765432109, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+"En mobile number 8765432109, contact pannunga.","[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+Transfer amount to arun123@okaxis. Verification ku 729184635012 use pannunga. Money transfer panna account no 987654321098.,"[{""type"": ""UPI"", ""value"": ""arun123@okaxis""}, {""type"": ""AADHAAR"", ""value"": ""729184635012""}, {""type"": ""BANK_ACCOUNT"", ""value"": ""987654321098""}]"
+"Enoda Aadhaar number 729184635012, please check pannunga.","[{""type"": ""AADHAAR"", ""value"": ""729184635012""}]"
+En PAN card number FGHIJ5678K dhaan.,"[{""type"": ""PAN"", ""value"": ""FGHIJ5678K""}]"
+Call me at +91 9123456789 please.,"[{""type"": ""PHONE"", ""value"": ""+91 9123456789""}]"
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
+Money transfer panna account no 123456789012.,"[{""type"": ""BANK_ACCOUNT"", ""value"": ""123456789012""}]"
+En UPI ID meena.pay@ybl dhaan.,"[{""type"": ""UPI"", ""value"": ""meena.pay@ybl""}]"
+The product costs 1500 rupees.,[]
+WhatsApp la 8765432109 message pannunga.,"[{""type"": ""PHONE"", ""value"": ""8765432109""}]"
