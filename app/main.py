@@ -1,4 +1,3 @@
-from fastapi import Query
 import os
 import secrets
 
@@ -6,7 +5,8 @@ from fastapi import (
     FastAPI,
     Depends,
     HTTPException,
-    Security
+    Security,
+    Query
 )
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, ConfigDict
@@ -15,11 +15,12 @@ from sqlalchemy.orm import Session
 from app.proxy import process_llm_request
 
 from app.consent.database import Base, engine, get_db
-from app.consent import models
+
 from app.consent.manager import (
     grant_consent,
     has_consent,
-    withdraw_consent
+    withdraw_consent,
+    get_consent_history
 )
 
 from app.audit import AuditLog
@@ -34,17 +35,23 @@ from app.auth import (
 
 from app.rate_limit import RateLimitMiddleware
 from app.request_limits import RequestSizeLimitMiddleware
+
 from app.retention import (
     configured_audit_retention_days,
     purge_expired_audit_logs
 )
 
+
+# --------------------------------------------------
 # DATABASE INITIALIZATION
+# --------------------------------------------------
 
 Base.metadata.create_all(bind=engine)
 
 
+# --------------------------------------------------
 # FASTAPI INITIALIZATION
+# --------------------------------------------------
 
 app = FastAPI(
     title="DPDP Shield",
@@ -55,7 +62,10 @@ app = FastAPI(
 app.add_middleware(RateLimitMiddleware)
 app.add_middleware(RequestSizeLimitMiddleware)
 
+
+# --------------------------------------------------
 # ADMIN AUTHENTICATION
+# --------------------------------------------------
 
 admin_api_header = APIKeyHeader(
     name="X-Admin-Key",
@@ -87,21 +97,29 @@ def verify_admin_key(
     return True
 
 
+# --------------------------------------------------
 # REQUEST MODELS
+# --------------------------------------------------
 
 class LLMRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(
+        str_strip_whitespace=True
+    )
 
-    message: str = Field(min_length=1, max_length=10000)
+    message: str = Field(
+        min_length=1,
+        max_length=10000
+    )
 
-    purpose: str = Field(min_length=2, max_length=200)
+    purpose: str = Field(
+        min_length=2,
+        max_length=200
+    )
+
 
 class ConsentRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
-    user_id: str = Field(
-        min_length=1,
-        max_length=100
+    model_config = ConfigDict(
+        str_strip_whitespace=True
     )
 
     purpose: str = Field(
@@ -117,11 +135,8 @@ class ConsentRequest(BaseModel):
 
 
 class WithdrawRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
-    user_id: str = Field(
-        min_length=1,
-        max_length=100
+    model_config = ConfigDict(
+        str_strip_whitespace=True
     )
 
     purpose: str = Field(
@@ -131,11 +146,19 @@ class WithdrawRequest(BaseModel):
 
 
 class UserRegistrationRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(
+        str_strip_whitespace=True
+    )
 
-    user_id: str = Field(min_length=1, max_length=100)
+    user_id: str = Field(
+        min_length=1,
+        max_length=100
+    )
 
+
+# --------------------------------------------------
 # AUDIT LOGGING
+# --------------------------------------------------
 
 def create_audit_log(
     db,
@@ -160,7 +183,9 @@ def create_audit_log(
     return log
 
 
+# --------------------------------------------------
 # HOME
+# --------------------------------------------------
 
 @app.get("/")
 def home():
@@ -170,7 +195,9 @@ def home():
     }
 
 
+# --------------------------------------------------
 # HEALTH CHECK
+# --------------------------------------------------
 
 @app.get("/health")
 def health():
@@ -178,13 +205,22 @@ def health():
         "status": "healthy"
     }
 
+
+# --------------------------------------------------
+# USER REGISTRATION
+# Admin creates user credentials
+# --------------------------------------------------
+
 @app.post("/users/register")
 def create_user(
     request: UserRegistrationRequest,
     db: Session = Depends(get_db),
     admin: bool = Security(verify_admin_key)
 ):
-    api_key = register_user(db, request.user_id)
+    api_key = register_user(
+        db,
+        request.user_id
+    )
 
     return {
         "success": True,
@@ -194,14 +230,19 @@ def create_user(
     }
 
 
+# --------------------------------------------------
 # USER API KEY ROTATION
+# --------------------------------------------------
 
 @app.post("/users/rotate-key")
 def rotate_user_api_key(
     user_id: str = Depends(get_authenticated_user),
     db: Session = Depends(get_db)
 ):
-    new_api_key = rotate_user_key(db, user_id)
+    new_api_key = rotate_user_key(
+        db,
+        user_id
+    )
 
     return {
         "success": True,
@@ -211,7 +252,9 @@ def rotate_user_api_key(
     }
 
 
+# --------------------------------------------------
 # ADMIN API KEY REVOCATION
+# --------------------------------------------------
 
 @app.delete("/users/{user_id}/key")
 def revoke_user_api_key(
@@ -219,7 +262,10 @@ def revoke_user_api_key(
     db: Session = Depends(get_db),
     admin: bool = Security(verify_admin_key)
 ):
-    revoke_user_key(db, user_id)
+    revoke_user_key(
+        db,
+        user_id
+    )
 
     return {
         "success": True,
@@ -227,17 +273,23 @@ def revoke_user_api_key(
         "message": "User API key revoked."
     }
 
+
+# --------------------------------------------------
+# USER CONSENT MANAGEMENT
+# All operations use the authenticated user's identity
+# --------------------------------------------------
+
 # GRANT CONSENT
 
 @app.post("/consent/grant")
 def create_consent(
     request: ConsentRequest,
-    db: Session = Depends(get_db),
-    admin: bool = Security(verify_admin_key)
+    user_id: str = Depends(get_authenticated_user),
+    db: Session = Depends(get_db)
 ):
     consent = grant_consent(
         db,
-        request.user_id,
+        user_id,
         request.purpose,
         request.notice_version
     )
@@ -246,32 +298,66 @@ def create_consent(
         "success": True,
         "message": "Consent recorded",
         "consent_id": consent.id,
-        "user_id": consent.user_id,
         "purpose": consent.purpose,
-        "notice_version": consent.notice_version
+        "notice_version": consent.notice_version,
+        "consent_active": True
     }
 
 
-# CHECK CONSENT
+# CHECK ACTIVE CONSENT
 
-@app.get("/consent/check/{user_id}")
-def check_consent(
-    user_id: str,
-    purpose: str,
-    db: Session = Depends(get_db),
-    admin: bool = Security(verify_admin_key)
+@app.get("/consent/status")
+def consent_status(
+    user_id: str = Depends(get_authenticated_user),
+    db: Session = Depends(get_db)
 ):
-    active = has_consent(
+    consents = get_consent_history(
         db,
-        user_id,
-        purpose
+        user_id
     )
 
+    active_consents = [
+        {
+            "purpose": consent.purpose,
+            "notice_version": consent.notice_version,
+            "granted_at": consent.created_at.isoformat()
+        }
+        for consent in consents
+        if consent.granted and consent.withdrawn_at is None
+    ]
+
     return {
-        "user_id": user_id,
-        "purpose": purpose,
-        "consent_active": active
+        "active_consents": active_consents,
+        "count": len(active_consents)
     }
+
+
+# VIEW CONSENT HISTORY
+
+@app.get("/consent/history")
+def consent_history(
+    user_id: str = Depends(get_authenticated_user),
+    db: Session = Depends(get_db)
+):
+    consents = get_consent_history(
+        db,
+        user_id
+    )
+
+    return [
+        {
+            "consent_id": consent.id,
+            "purpose": consent.purpose,
+            "notice_version": consent.notice_version,
+            "granted": consent.granted,
+            "created_at": consent.created_at.isoformat(),
+            "withdrawn_at": (
+                consent.withdrawn_at.isoformat()
+                if consent.withdrawn_at else None
+            )
+        }
+        for consent in consents
+    ]
 
 
 # WITHDRAW CONSENT
@@ -279,29 +365,39 @@ def check_consent(
 @app.post("/consent/withdraw")
 def revoke_consent(
     request: WithdrawRequest,
-    db: Session = Depends(get_db),
-    admin: bool = Security(verify_admin_key)
+    user_id: str = Depends(get_authenticated_user),
+    db: Session = Depends(get_db)
 ):
     count = withdraw_consent(
         db,
-        request.user_id,
+        user_id,
         request.purpose
     )
 
     return {
         "success": True,
         "withdrawn_records": count,
-        "message": "Consent withdrawn"
+        "message": (
+            "Consent withdrawn"
+            if count
+            else "No active consent found for this purpose"
+        )
     }
 
 
+# --------------------------------------------------
 # PROTECTED LLM CHAT
+# --------------------------------------------------
+
 @app.post("/chat")
 def chat(
     request: LLMRequest,
     user_id: str = Depends(get_authenticated_user),
     db: Session = Depends(get_db)
 ):
+
+    # Verify purpose-specific consent
+
     if not has_consent(
         db,
         user_id,
@@ -321,7 +417,10 @@ def chat(
         )
 
     try:
-        result = process_llm_request(request.message)
+
+        result = process_llm_request(
+            request.message
+        )
 
         create_audit_log(
             db,
@@ -335,6 +434,7 @@ def chat(
         return result
 
     except HTTPException as error:
+
         create_audit_log(
             db,
             user_id,
@@ -342,9 +442,11 @@ def chat(
             "LLM_REQUEST",
             "FAILED"
         )
+
         raise error
 
     except Exception:
+
         create_audit_log(
             db,
             user_id,
@@ -358,7 +460,11 @@ def chat(
             detail="Internal processing error."
         )
 
+
+# --------------------------------------------------
 # PROTECTED AUDIT LOGS
+# Admin only
+# --------------------------------------------------
 
 @app.get("/audit/{user_id}")
 def get_audit_logs(
@@ -369,8 +475,12 @@ def get_audit_logs(
 
     logs = (
         db.query(AuditLog)
-        .filter(AuditLog.user_id == user_id)
-        .order_by(AuditLog.timestamp.desc())
+        .filter(
+            AuditLog.user_id == user_id
+        )
+        .order_by(
+            AuditLog.timestamp.desc()
+        )
         .all()
     )
 
@@ -388,7 +498,10 @@ def get_audit_logs(
     ]
 
 
+# --------------------------------------------------
 # PROTECTED RIGHT TO ERASURE
+# Admin only
+# --------------------------------------------------
 
 @app.delete("/erase/{user_id}")
 def erase_user(
@@ -407,7 +520,11 @@ def erase_user(
         **result
     }
 
+
+# --------------------------------------------------
 # ADMIN AUDIT LOG RETENTION
+# --------------------------------------------------
+
 @app.post("/maintenance/purge-audit-logs")
 def purge_audit_logs(
     retention_days: int | None = Query(
@@ -418,13 +535,17 @@ def purge_audit_logs(
     db: Session = Depends(get_db),
     admin: bool = Security(verify_admin_key)
 ):
+
     days = (
         retention_days
         if retention_days is not None
         else configured_audit_retention_days()
     )
 
-    deleted = purge_expired_audit_logs(db, days)
+    deleted = purge_expired_audit_logs(
+        db,
+        days
+    )
 
     return {
         "success": True,

@@ -11,6 +11,20 @@ def grant_consent(
     purpose: str,
     notice_version: str = "1.0"
 ):
+    existing = (
+        db.query(Consent)
+        .filter(
+            Consent.user_id == user_id,
+            Consent.purpose == purpose,
+            Consent.granted.is_(True),
+            Consent.withdrawn_at.is_(None)
+        )
+        .first()
+    )
+
+    if existing:
+        return existing
+
     consent = Consent(
         user_id=user_id,
         purpose=purpose,
@@ -31,7 +45,7 @@ def has_consent(db: Session, user_id: str, purpose: str):
         .filter(
             Consent.user_id == user_id,
             Consent.purpose == purpose,
-            Consent.granted == True,
+            Consent.granted.is_(True),
             Consent.withdrawn_at.is_(None)
         )
         .first()
@@ -45,7 +59,7 @@ def withdraw_consent(db: Session, user_id: str, purpose: str):
         .filter(
             Consent.user_id == user_id,
             Consent.purpose == purpose,
-            Consent.granted == True,
+            Consent.granted.is_(True),
             Consent.withdrawn_at.is_(None)
         )
         .all()
@@ -57,3 +71,12 @@ def withdraw_consent(db: Session, user_id: str, purpose: str):
 
     db.commit()
     return len(consents)
+
+
+def get_consent_history(db: Session, user_id: str):
+    return (
+        db.query(Consent)
+        .filter(Consent.user_id == user_id)
+        .order_by(Consent.created_at.desc())
+        .all()
+    )

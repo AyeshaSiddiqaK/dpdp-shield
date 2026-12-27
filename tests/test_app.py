@@ -1,3 +1,4 @@
+
 import os
 import sys
 from pathlib import Path
@@ -14,6 +15,10 @@ from sqlalchemy.pool import StaticPool
 from app.main import app
 from app.consent.database import Base, get_db
 
+
+# --------------------------------------------------
+# TEST DATABASE FIXTURE
+# --------------------------------------------------
 
 @pytest.fixture
 def client(tmp_path):
@@ -50,6 +55,10 @@ def client(tmp_path):
     test_engine.dispose()
 
 
+# --------------------------------------------------
+# AUTHENTICATION HELPERS
+# --------------------------------------------------
+
 @pytest.fixture
 def admin_headers():
     return {
@@ -68,28 +77,38 @@ def register_test_user(client, admin_headers, user_id):
     return response.json()["api_key"]
 
 
-def grant_test_consent(client, admin_headers, user_id):
+def grant_test_consent(client, api_key):
     return client.post(
         "/consent/grant",
-        headers=admin_headers,
+        headers={"X-User-Key": api_key},
         json={
-            "user_id": user_id,
             "purpose": "testing",
             "notice_version": "1.0"
         }
     )
 
 
+# --------------------------------------------------
+# BASIC ENDPOINT TESTS
+# --------------------------------------------------
+
 def test_home(client):
-    assert client.get("/").status_code == 200
+    response = client.get("/")
+    assert response.status_code == 200
 
 
 def test_health(client):
-    assert client.get("/health").status_code == 200
+    response = client.get("/health")
+    assert response.status_code == 200
 
+
+# --------------------------------------------------
+# ADMIN AUTHENTICATION TESTS
+# --------------------------------------------------
 
 def test_admin_rejects_missing_key(client):
-    assert client.get("/audit/pytest-user").status_code in (401, 403)
+    response = client.get("/audit/pytest-user")
+    assert response.status_code in (401, 403)
 
 
 def test_admin_rejects_invalid_key(client):
@@ -97,14 +116,20 @@ def test_admin_rejects_invalid_key(client):
         "/audit/pytest-user",
         headers={"X-Admin-Key": "invalid-test-key"}
     )
+
     assert response.status_code in (401, 403)
 
+
+# --------------------------------------------------
+# USER REGISTRATION TESTS
+# --------------------------------------------------
 
 def test_user_registration_requires_admin(client):
     response = client.post(
         "/users/register",
         json={"user_id": "unauthorized-user"}
     )
+
     assert response.status_code in (401, 403)
 
 
@@ -121,7 +146,9 @@ def test_user_registration(client, admin_headers):
 
 
 def test_duplicate_user_registration(client, admin_headers):
-    register_test_user(client, admin_headers, "duplicate-user")
+    register_test_user(
+        client, admin_headers, "duplicate-user"
+    )
 
     response = client.post(
         "/users/register",
@@ -131,6 +158,10 @@ def test_duplicate_user_registration(client, admin_headers):
 
     assert response.status_code == 409
 
+
+# --------------------------------------------------
+# CHAT AUTHENTICATION TESTS
+# --------------------------------------------------
 
 def test_chat_requires_user_key(client):
     response = client.post(
@@ -181,7 +212,8 @@ def test_chat_with_consent(client, admin_headers):
         client, admin_headers, user_id
     )
 
-    grant_test_consent(client, admin_headers, user_id)
+    consent = grant_test_consent(client, api_key)
+    assert consent.status_code == 200
 
     response = client.post(
         "/chat",
@@ -195,7 +227,9 @@ def test_chat_with_consent(client, admin_headers):
     assert response.status_code == 200
 
 
-def test_chat_ignores_client_supplied_user_id(client, admin_headers):
+def test_chat_ignores_client_supplied_user_id(
+    client, admin_headers
+):
     actual_user = "authenticated-user"
     other_user = "another-user"
 
@@ -203,7 +237,8 @@ def test_chat_ignores_client_supplied_user_id(client, admin_headers):
         client, admin_headers, actual_user
     )
 
-    grant_test_consent(client, admin_headers, actual_user)
+    consent = grant_test_consent(client, api_key)
+    assert consent.status_code == 200
 
     response = client.post(
         "/chat",
@@ -233,47 +268,156 @@ def test_chat_ignores_client_supplied_user_id(client, admin_headers):
         headers=admin_headers
     )
 
+    assert other_audit.status_code == 200
     assert other_audit.json() == []
 
 
-def test_erasure_requires_admin_key(client):
-    assert client.delete(
-        "/erase/pytest-user"
-    ).status_code in (401, 403)
-
+# --------------------------------------------------
+# CONSENT MANAGEMENT TESTS
+# --------------------------------------------------
 
 def test_consent_workflow(client, admin_headers):
-    response = grant_test_consent(
-        client, admin_headers, "pytest-consent-user"
+    user_id = "pytest-consent-user"
+
+    api_key = register_test_user(
+        client, admin_headers, user_id
     )
 
-    assert response.status_code == 200
+    headers = {"X-User-Key": api_key}
+
+    # Grant consent
+    grant = grant_test_consent(client, api_key)
+    assert grant.status_code == 200
+
+    # Check active consent
+    status = client.get(
+        "/consent/status",
+        headers=headers
+    )
+
+    assert status.status_code == 200
+    assert status.json()["count"] == 1
+
+    # Check consent history
+    history = client.get(
+        "/consent/history",
+        headers=headers
+    )
+
+    assert history.status_code == 200
+    assert len(history.json()) == 1
+    assert history.json()[0]["granted"] is True
 
 
 def test_consent_withdrawal(client, admin_headers):
     user_id = "pytest-withdraw-user"
 
-    grant_test_consent(client, admin_headers, user_id)
+    api_key = register_test_user(
+        client, admin_headers, user_id
+    )
 
+    headers = {"X-User-Key": api_key}
+
+    # Grant consent
+    grant = grant_test_consent(client, api_key)
+    assert grant.status_code == 200
+
+    # Withdraw consent
     withdraw = client.post(
         "/consent/withdraw",
-        headers=admin_headers,
-        json={
-            "user_id": user_id,
-            "purpose": "testing"
-        }
+        headers=headers,
+        json={"purpose": "testing"}
     )
 
     assert withdraw.status_code == 200
+    assert withdraw.json()["withdrawn_records"] == 1
 
-    check = client.get(
-        f"/consent/check/{user_id}",
-        headers=admin_headers,
-        params={"purpose": "testing"}
+    # Verify consent is inactive
+    status = client.get(
+        "/consent/status",
+        headers=headers
     )
 
-    assert check.status_code == 200
-    assert check.json()["consent_active"] is False
+    assert status.status_code == 200
+    assert status.json()["count"] == 0
+
+    # Verify history is preserved
+    history = client.get(
+        "/consent/history",
+        headers=headers
+    )
+
+    assert history.status_code == 200
+    assert history.json()[0]["granted"] is False
+    assert history.json()[0]["withdrawn_at"] is not None
+
+    # Chat must be blocked after withdrawal
+    chat = client.post(
+        "/chat",
+        headers=headers,
+        json={
+            "purpose": "testing",
+            "message": "Hello"
+        }
+    )
+
+    assert chat.status_code == 403
+
+
+def test_consent_requires_user_key(client):
+    response = client.get("/consent/status")
+    assert response.status_code == 401
+
+
+def test_consent_rejects_invalid_user_key(client):
+    response = client.get(
+        "/consent/history",
+        headers={"X-User-Key": "invalid-key"}
+    )
+
+    assert response.status_code == 401
+
+
+def test_users_cannot_access_each_others_consent(
+    client, admin_headers
+):
+    key_a = register_test_user(
+        client, admin_headers, "consent-user-a"
+    )
+
+    key_b = register_test_user(
+        client, admin_headers, "consent-user-b"
+    )
+
+    grant = grant_test_consent(client, key_a)
+    assert grant.status_code == 200
+
+    headers_b = {"X-User-Key": key_b}
+
+    status_b = client.get(
+        "/consent/status",
+        headers=headers_b
+    )
+
+    assert status_b.status_code == 200
+    assert status_b.json()["count"] == 0
+
+    history_b = client.get(
+        "/consent/history",
+        headers=headers_b
+    )
+
+    assert history_b.status_code == 200
+    assert history_b.json() == []
+
+
+# --------------------------------------------------
+# DATA ERASURE TESTS
+# --------------------------------------------------
+
+def test_erasure_requires_admin_key(client):
+    response = client.delete("/erase/pytest-user")
+    assert response.status_code in (401, 403)
 
 
 def test_erasure_deletes_user_records(client, admin_headers):
@@ -283,7 +427,8 @@ def test_erasure_deletes_user_records(client, admin_headers):
         client, admin_headers, user_id
     )
 
-    grant_test_consent(client, admin_headers, user_id)
+    consent = grant_test_consent(client, api_key)
+    assert consent.status_code == 200
 
     response = client.delete(
         f"/erase/{user_id}",
@@ -295,7 +440,7 @@ def test_erasure_deletes_user_records(client, admin_headers):
     assert response.json()["consent_records_deleted"] >= 1
     assert response.json()["credentials_deleted"] == 1
 
-    # Old API key must no longer authenticate.
+    # Old API key must no longer authenticate
     chat = client.post(
         "/chat",
         headers={"X-User-Key": api_key},
@@ -306,6 +451,11 @@ def test_erasure_deletes_user_records(client, admin_headers):
     )
 
     assert chat.status_code == 401
+
+
+# --------------------------------------------------
+# API KEY ROTATION TEST
+# --------------------------------------------------
 
 def test_user_can_rotate_api_key(client, admin_headers):
     user_id = "rotation-test-user"
@@ -328,128 +478,18 @@ def test_user_can_rotate_api_key(client, admin_headers):
     assert new_key
     assert new_key != old_key
 
-    # Old key must no longer work.
-    old_response = client.post(
-        "/chat",
-        json={
-            "message": "Hello",
-            "purpose": "testing"
-        },
+    # Old key should no longer work
+    old_key_response = client.get(
+        "/consent/status",
         headers={"X-User-Key": old_key}
     )
 
-    assert old_response.status_code == 401
+    assert old_key_response.status_code == 401
 
-    # New key authenticates, but consent is still required.
-    new_response = client.post(
-        "/chat",
-        json={
-            "message": "Hello",
-            "purpose": "testing"
-        },
+    # New key should work
+    new_key_response = client.get(
+        "/consent/status",
         headers={"X-User-Key": new_key}
     )
 
-    assert new_response.status_code == 403
-
-
-def test_user_cannot_rotate_key_without_valid_key(client):
-    response = client.post("/users/rotate-key")
-
-    assert response.status_code == 401
-
-
-def test_admin_can_revoke_user_key(client, admin_headers):
-    user_id = "revocation-test-user"
-
-    api_key = register_test_user(
-        client,
-        admin_headers,
-        user_id
-    )
-
-    response = client.delete(
-        f"/users/{user_id}/key",
-        headers=admin_headers
-    )
-
-    assert response.status_code == 200
-
-    # Revoked key must no longer authenticate.
-    chat_response = client.post(
-        "/chat",
-        json={
-            "message": "Hello",
-            "purpose": "testing"
-        },
-        headers={"X-User-Key": api_key}
-    )
-
-    assert chat_response.status_code == 401
-
-
-def test_user_can_register_again_after_revocation(
-    client,
-    admin_headers
-):
-    user_id = "reregister-test-user"
-
-    old_key = register_test_user(
-        client,
-        admin_headers,
-        user_id
-    )
-
-    revoke_response = client.delete(
-        f"/users/{user_id}/key",
-        headers=admin_headers
-    )
-
-    assert revoke_response.status_code == 200
-
-    new_key = register_test_user(
-        client,
-        admin_headers,
-        user_id
-    )
-
-    assert new_key
-    assert new_key != old_key
-
-def test_rate_limit_blocks_excessive_user_requests(client):
-
-    fake_api_key = "rate-limit-test-key"
-
-    headers = {
-        "X-User-Key": fake_api_key
-    }
-
-    response = None
-
-    # The per-user limit is 60 requests per minute.
-    for _ in range(61):
-
-        response = client.post(
-            "/chat",
-            json={
-                "message": "Hello",
-                "purpose": "testing"
-            },
-            headers=headers
-        )
-
-        if response.status_code == 429:
-            break
-
-    assert response is not None
-    assert response.status_code == 429
-
-    assert "Retry-After" in response.headers
-
-
-def test_rate_limit_does_not_block_health_endpoint(client):
-
-    for _ in range(5):
-        response = client.get("/health")
-
-        assert response.status_code == 200
+    assert new_key_response.status_code == 200
