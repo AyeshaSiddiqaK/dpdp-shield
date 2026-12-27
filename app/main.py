@@ -24,6 +24,7 @@ from app.consent.manager import (
 from app.audit import AuditLog
 from app.erasure import erase_user_data
 
+from app.auth import register_user, get_authenticated_user
 
 # DATABASE INITIALIZATION
 
@@ -75,21 +76,9 @@ def verify_admin_key(
 class LLMRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    message: str = Field(
-        min_length=1,
-        max_length=10000
-    )
+    message: str = Field(min_length=1, max_length=10000)
 
-    user_id: str = Field(
-        min_length=1,
-        max_length=100
-    )
-
-    purpose: str = Field(
-        min_length=2,
-        max_length=200
-    )
-
+    purpose: str = Field(min_length=2, max_length=200)
 
 class ConsentRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
@@ -124,6 +113,11 @@ class WithdrawRequest(BaseModel):
         max_length=200
     )
 
+
+class UserRegistrationRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    user_id: str = Field(min_length=1, max_length=100)
 
 # AUDIT LOGGING
 
@@ -168,6 +162,20 @@ def health():
         "status": "healthy"
     }
 
+@app.post("/users/register")
+def create_user(
+    request: UserRegistrationRequest,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    api_key = register_user(db, request.user_id)
+
+    return {
+        "success": True,
+        "user_id": request.user_id,
+        "api_key": api_key,
+        "message": "Save this API key securely. It will not be shown again."
+    }
 
 # GRANT CONSENT
 
@@ -238,22 +246,20 @@ def revoke_consent(
 
 
 # PROTECTED LLM CHAT
-
 @app.post("/chat")
 def chat(
     request: LLMRequest,
+    user_id: str = Depends(get_authenticated_user),
     db: Session = Depends(get_db)
 ):
-
     if not has_consent(
         db,
-        request.user_id,
+        user_id,
         request.purpose
     ):
-
         create_audit_log(
             db,
-            request.user_id,
+            user_id,
             request.purpose,
             "LLM_REQUEST",
             "BLOCKED"
@@ -265,13 +271,11 @@ def chat(
         )
 
     try:
-        result = process_llm_request(
-            request.message
-        )
+        result = process_llm_request(request.message)
 
         create_audit_log(
             db,
-            request.user_id,
+            user_id,
             request.purpose,
             "LLM_REQUEST",
             "SUCCESS",
@@ -281,22 +285,19 @@ def chat(
         return result
 
     except HTTPException as error:
-
         create_audit_log(
             db,
-            request.user_id,
+            user_id,
             request.purpose,
             "LLM_REQUEST",
             "FAILED"
         )
-
         raise error
 
     except Exception:
-
         create_audit_log(
             db,
-            request.user_id,
+            user_id,
             request.purpose,
             "LLM_REQUEST",
             "FAILED"
@@ -306,7 +307,6 @@ def chat(
             status_code=500,
             detail="Internal processing error."
         )
-
 
 # PROTECTED AUDIT LOGS
 
