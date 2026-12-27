@@ -415,3 +415,41 @@ def test_user_can_register_again_after_revocation(
 
     assert new_key
     assert new_key != old_key
+
+def test_rate_limit_blocks_excessive_user_requests(client):
+
+    fake_api_key = "rate-limit-test-key"
+
+    headers = {
+        "X-User-Key": fake_api_key
+    }
+
+    response = None
+
+    # The per-user limit is 60 requests per minute.
+    for _ in range(61):
+
+        response = client.post(
+            "/chat",
+            json={
+                "message": "Hello",
+                "purpose": "testing"
+            },
+            headers=headers
+        )
+
+        if response.status_code == 429:
+            break
+
+    assert response is not None
+    assert response.status_code == 429
+
+    assert "Retry-After" in response.headers
+
+
+def test_rate_limit_does_not_block_health_endpoint(client):
+
+    for _ in range(5):
+        response = client.get("/health")
+
+        assert response.status_code == 200

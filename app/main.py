@@ -31,6 +31,8 @@ from app.auth import (
     revoke_user_key
 )
 
+from app.rate_limit import RateLimitMiddleware
+
 # DATABASE INITIALIZATION
 
 Base.metadata.create_all(bind=engine)
@@ -44,12 +46,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.add_middleware(RateLimitMiddleware)
 
 # ADMIN AUTHENTICATION
 
 admin_api_header = APIKeyHeader(
     name="X-Admin-Key",
-    auto_error=False
+    auto_error=False,
+    scheme_name="AdminAPIKey"
 )
 
 
