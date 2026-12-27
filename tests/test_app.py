@@ -306,3 +306,112 @@ def test_erasure_deletes_user_records(client, admin_headers):
     )
 
     assert chat.status_code == 401
+
+def test_user_can_rotate_api_key(client, admin_headers):
+    user_id = "rotation-test-user"
+
+    old_key = register_test_user(
+        client,
+        admin_headers,
+        user_id
+    )
+
+    response = client.post(
+        "/users/rotate-key",
+        headers={"X-User-Key": old_key}
+    )
+
+    assert response.status_code == 200
+
+    new_key = response.json()["api_key"]
+
+    assert new_key
+    assert new_key != old_key
+
+    # Old key must no longer work.
+    old_response = client.post(
+        "/chat",
+        json={
+            "message": "Hello",
+            "purpose": "testing"
+        },
+        headers={"X-User-Key": old_key}
+    )
+
+    assert old_response.status_code == 401
+
+    # New key authenticates, but consent is still required.
+    new_response = client.post(
+        "/chat",
+        json={
+            "message": "Hello",
+            "purpose": "testing"
+        },
+        headers={"X-User-Key": new_key}
+    )
+
+    assert new_response.status_code == 403
+
+
+def test_user_cannot_rotate_key_without_valid_key(client):
+    response = client.post("/users/rotate-key")
+
+    assert response.status_code == 401
+
+
+def test_admin_can_revoke_user_key(client, admin_headers):
+    user_id = "revocation-test-user"
+
+    api_key = register_test_user(
+        client,
+        admin_headers,
+        user_id
+    )
+
+    response = client.delete(
+        f"/users/{user_id}/key",
+        headers=admin_headers
+    )
+
+    assert response.status_code == 200
+
+    # Revoked key must no longer authenticate.
+    chat_response = client.post(
+        "/chat",
+        json={
+            "message": "Hello",
+            "purpose": "testing"
+        },
+        headers={"X-User-Key": api_key}
+    )
+
+    assert chat_response.status_code == 401
+
+
+def test_user_can_register_again_after_revocation(
+    client,
+    admin_headers
+):
+    user_id = "reregister-test-user"
+
+    old_key = register_test_user(
+        client,
+        admin_headers,
+        user_id
+    )
+
+    revoke_response = client.delete(
+        f"/users/{user_id}/key",
+        headers=admin_headers
+    )
+
+    assert revoke_response.status_code == 200
+
+    new_key = register_test_user(
+        client,
+        admin_headers,
+        user_id
+    )
+
+    assert new_key
+    assert new_key != old_key

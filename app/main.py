@@ -24,7 +24,12 @@ from app.consent.manager import (
 from app.audit import AuditLog
 from app.erasure import erase_user_data
 
-from app.auth import register_user, get_authenticated_user
+from app.auth import (
+    register_user,
+    get_authenticated_user,
+    rotate_user_key,
+    revoke_user_key
+)
 
 # DATABASE INITIALIZATION
 
@@ -175,6 +180,40 @@ def create_user(
         "user_id": request.user_id,
         "api_key": api_key,
         "message": "Save this API key securely. It will not be shown again."
+    }
+
+
+# USER API KEY ROTATION
+
+@app.post("/users/rotate-key")
+def rotate_user_api_key(
+    user_id: str = Depends(get_authenticated_user),
+    db: Session = Depends(get_db)
+):
+    new_api_key = rotate_user_key(db, user_id)
+
+    return {
+        "success": True,
+        "user_id": user_id,
+        "api_key": new_api_key,
+        "message": "API key rotated. Your previous key is now invalid."
+    }
+
+
+# ADMIN API KEY REVOCATION
+
+@app.delete("/users/{user_id}/key")
+def revoke_user_api_key(
+    user_id: str,
+    db: Session = Depends(get_db),
+    admin: bool = Security(verify_admin_key)
+):
+    revoke_user_key(db, user_id)
+
+    return {
+        "success": True,
+        "user_id": user_id,
+        "message": "User API key revoked."
     }
 
 # GRANT CONSENT

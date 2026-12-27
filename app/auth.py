@@ -72,3 +72,44 @@ def get_authenticated_user(
         )
 
     return credential.user_id
+
+
+def rotate_user_key(db: Session, user_id: str):
+    credential = (
+        db.query(UserCredential)
+        .filter(UserCredential.user_id == user_id)
+        .first()
+    )
+
+    if not credential:
+        raise HTTPException(
+            status_code=404,
+            detail="User credentials not found."
+        )
+
+    new_api_key = secrets.token_urlsafe(32)
+
+    credential.api_key_hash = hash_api_key(new_api_key)
+
+    db.commit()
+
+    return new_api_key
+
+
+def revoke_user_key(db: Session, user_id: str):
+    credential = (
+        db.query(UserCredential)
+        .filter(UserCredential.user_id == user_id)
+        .first()
+    )
+
+    if not credential:
+        raise HTTPException(
+            status_code=404,
+            detail="User credentials not found."
+        )
+
+    db.delete(credential)
+    db.commit()
+
+    return True
